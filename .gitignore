@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build_logs/
+shots/
+assets_raw/
+blender/scenes/
+__pycache__/
+.DS_Store
+*.log
+.env*
+film/*.mp4

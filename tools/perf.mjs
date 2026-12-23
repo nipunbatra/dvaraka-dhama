@@ -1,0 +1,8 @@
+// real frame rate per quality level, in a headed-size window: node tools/perf.mjs [url]
+import {chromium} from 'playwright'; const base=process.argv[2]||'http://127.0.0.1:5188/';
+const V={avenue:[0,11,-60,0,12,-200,9],lake:[-24,9,-428,0,16,-560,17],aerial:[0,150,-60,0,10,-420,16],hall:[0,13.6,-566,0,14.4,-603,16],night:[0,12,-60,0,14,-200,20]};
+const b=await chromium.launch({channel:'chromium',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--disable-gpu-vsync','--disable-frame-rate-limit']});
+for(const q of (process.env.Q||'low,medium,high,ultra').split(',')){ const p=await b.newPage({viewport:{width:1600,height:900}}); const t0=Date.now(); await p.goto(`${base}?manual=1&clean=1&q=${q}`); await p.waitForFunction(()=>window.__app&&window.__life.ready,null,{timeout:60000}); const load=((Date.now()-t0)/1000).toFixed(1);
+ const r=await p.evaluate(async V=>{ const A=window.__app,o={}; A.size(1600,900,1); const gl=A.r.getContext(); const px=new Uint8Array(4); for(const [n,v] of Object.entries(V)){ window.__dir.apply({cam:[[v[0],v[1],v[2],v[3],v[4],v[5]],[v[0]+1,v[1],v[2],v[3],v[4],v[5]]],hour:[v[6],v[6]],fx:{}},0,false); await A.settle(20); for(let i=0;i<8;i++) A.tick(1/60); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); const t=performance.now(); const N=40; for(let i=0;i<N;i++){ A.tick(1/60); } gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); const ms=(performance.now()-t)/N; o[n]=ms.toFixed(1)+'ms/'+(A.r.info.render.triangles/1e6).toFixed(1)+'M'; } return o; },V);
+ console.log(q.padEnd(7),'load',load+'s',JSON.stringify(r)); await p.close(); }
+await b.close();
