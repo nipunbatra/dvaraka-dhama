@@ -2,6 +2,8 @@
 
 An explorable 3D city in the browser, imagined from the Dvārakā of the Śrīmad-Bhāgavatam. You can walk it, sail to it, fly over it, or be led through it by narrated tours in English and Hindi.
 
+**Open it: https://nipunbatra.github.io/dvaraka-dhama/**
+
 > This is an artistic, devotional visualization. It is not an archaeological reconstruction. A separate exhibit inside the app covers what archaeologists have and have not found.
 
 ## Run it
