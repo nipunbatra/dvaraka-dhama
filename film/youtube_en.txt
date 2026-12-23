@@ -1,0 +1,16 @@
+A short film through an explorable 3D Dvārakā, the city of Lord Śrī Kṛṣṇa, imagined from the Śrīmad-Bhāgavatam (Cantos 1, 10 and 11).
+
+Walk through it yourself in the browser: https://nipunbatra.github.io/dvaraka-dhama/
+
+0:00 The sea
+0:11 The founding (SB 10.50)
+0:26 The gateway and the royal avenue (SB 1.11)
+0:56 The lotus lake (SB 10.69)
+1:05 The palaces and Nārada's visit (SB 10.69)
+1:51 Sudharmā, the hall of assembly (SB 10.70)
+2:05 Evening
+2:13 The departure, and the sea (SB 11.31)
+
+This is an artistic, devotional visualization. It is not an archaeological reconstruction.
+
+The 3D city, code and text were made with Claude, an AI model by Anthropic. The narration and music are synthetic: Google Gemini speech and Google Lyria 2.
